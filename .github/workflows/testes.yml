@@ -1,0 +1,11 @@
+﻿name: testes
+on:
+  push:
+  pull_request:
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: suite (vermelha se existir o arquivo quebrado)
+        run: test ! -f quebrado
